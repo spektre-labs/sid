@@ -175,7 +175,8 @@ def verify(presentation: dict, nonce: str, trusted_issuers: set[str]) -> dict:
         return {"ok": False, "reason": f"malformed presentation: {str(e)[:80]}"}
 
 
-if __name__ == "__main__":
+def main(argv: Optional[list[str]] = None) -> int:
+    """Self-contained demo/selftest: issue a credential, prove "18+" revealing nothing else."""
     gov = Identity.create()                       # an issuer (e.g. a government / KYC provider)
     me = Identity.create()                        # you — your self-custody identity
     cred = issue(gov, me.pub_hex, {"age_over_18": True, "country": "FI",
@@ -183,5 +184,12 @@ if __name__ == "__main__":
     nonce = "verifier-challenge-" + _h(b"x").hex()[:12]
     # a bar wants ONLY "over 18" — disclose that single bit, nothing else
     pres = present(me, cred, reveal=["age_over_18"], nonce=nonce)
+    result = verify(pres, nonce, trusted_issuers={gov.pub_hex})
     print(json.dumps({"presented_fields": list(pres["disclosed"].keys()),
-                      "verify": verify(pres, nonce, trusted_issuers={gov.pub_hex})}, indent=1))
+                      "verify": result}, indent=1))
+    return 0 if result.get("ok") else 1
+
+
+if __name__ == "__main__":
+    import sys
+    raise SystemExit(main(sys.argv[1:]))

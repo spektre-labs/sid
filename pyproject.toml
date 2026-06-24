@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sid-protocol"
+version = "0.1.0"
+description = "SID — Sovereign Identity Protocol kernel: self-custody identity, selective disclosure, offline verify."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+authors = [{ name = "Spektre Labs", email = "lauri@spektri.eu" }]
+keywords = ["identity", "did", "selective-disclosure", "ed25519", "merkle", "verifiable-credentials"]
+dependencies = ["cryptography>=41.0"]
+
+[project.urls]
+Homepage = "https://github.com/spektre-labs/sid"
+Source = "https://github.com/spektre-labs/sid"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+sid = "sid:main"
+
+[tool.setuptools]
+py-modules = ["sid"]
